@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { parseArgs } from 'node:util';
+import genDiff from '../index.js';
 
 const helpText = `Usage: gendiff [options] <filepath1> <filepath2>
 
@@ -33,9 +34,14 @@ const { values, positionals } = parseArgs({
 
 if (values.help) {
   console.log(helpText);
+  process.exit(0);
 }
 
 if (values.version) {
   console.log('1.0.0');
+  process.exit(0);
 }
+
+const [filepath1, filepath2] = positionals;
+console.log(genDiff(filepath1, filepath2));
 
