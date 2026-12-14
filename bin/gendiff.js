@@ -9,7 +9,7 @@ Compares two configuration files and shows a difference.
 
 Options:
   -V, --version        output the version number
-  -f, --format <type>  output format
+  -f, --format <type>  output format (default: "stylish")
   -h, --help           display help for command`;
 
 const options = {
@@ -24,6 +24,7 @@ const options = {
   format: {
     type: 'string',
     short: 'f',
+    default: 'stylish',
   },
 };
 
@@ -43,5 +44,5 @@ if (values.version) {
 }
 
 const [filepath1, filepath2] = positionals;
-console.log(genDiff(filepath1, filepath2));
+console.log(genDiff(filepath1, filepath2, values.format));
 
